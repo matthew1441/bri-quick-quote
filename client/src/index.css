@@ -1,0 +1,345 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* BRI Brand — Forest Green + White + Charcoal */
+    --background: 0 0% 98%;
+    --foreground: 150 8% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 8% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 8% 12%;
+
+    --primary: 147 63% 29%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 15% 94%;
+    --secondary-foreground: 147 40% 20%;
+
+    --muted: 150 8% 94%;
+    --muted-foreground: 150 5% 45%;
+
+    --accent: 147 25% 90%;
+    --accent-foreground: 147 63% 20%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 10% 88%;
+    --input: 150 10% 88%;
+    --ring: 147 63% 29%;
+
+    --radius: 0.5rem;
+
+    /* Status colors */
+    --status-draft: 220 13% 91%;
+    --status-draft-text: 220 9% 46%;
+    --status-inprogress: 43 96% 90%;
+    --status-inprogress-text: 43 96% 30%;
+    --status-submitted: 213 100% 93%;
+    --status-submitted-text: 213 78% 33%;
+    --status-quoted: 142 76% 90%;
+    --status-quoted-text: 142 71% 25%;
+    --status-bound: 147 63% 29%;
+    --status-bound-text: 0 0% 100%;
+    --status-declined: 0 72% 93%;
+    --status-declined-text: 0 63% 37%;
+  }
+
+  .dark {
+    --background: 150 10% 8%;
+    --foreground: 150 5% 88%;
+
+    --card: 150 8% 11%;
+    --card-foreground: 150 5% 88%;
+
+    --popover: 150 8% 11%;
+    --popover-foreground: 150 5% 88%;
+
+    --primary: 147 45% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 8% 16%;
+    --secondary-foreground: 147 35% 70%;
+
+    --muted: 150 8% 16%;
+    --muted-foreground: 150 5% 52%;
+
+    --accent: 147 15% 20%;
+    --accent-foreground: 147 40% 70%;
+
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 8% 22%;
+    --input: 150 8% 22%;
+    --ring: 147 45% 42%;
+
+    --status-draft: 220 13% 20%;
+    --status-draft-text: 220 9% 65%;
+    --status-inprogress: 43 60% 20%;
+    --status-inprogress-text: 43 96% 65%;
+    --status-submitted: 213 60% 20%;
+    --status-submitted-text: 213 78% 65%;
+    --status-quoted: 142 50% 18%;
+    --status-quoted-text: 142 71% 58%;
+    --status-bound: 147 45% 30%;
+    --status-bound-text: 0 0% 100%;
+    --status-declined: 0 50% 18%;
+    --status-declined-text: 0 63% 68%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'General Sans', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Cabinet Grotesk', 'General Sans', system-ui, sans-serif; }
+}
+
+/* Step progress bar */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+.step-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: hsl(var(--border));
+  z-index: 0;
+}
+@media (min-width: 640px) {
+  .step-item:not(:last-child)::after {
+    top: 16px;
+  }
+}
+.step-item.completed:not(:last-child)::after {
+  background: hsl(var(--primary));
+}
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 1;
+  border: 2px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--muted-foreground));
+  transition: all 0.2s ease;
+}
+@media (min-width: 640px) {
+  .step-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+.step-item.active .step-dot {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: white;
+}
+.step-item.completed .step-dot {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: white;
+}
+.step-label {
+  font-size: 11px;
+  margin-top: 6px;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+  white-space: nowrap;
+}
+.step-item.active .step-label,
+.step-item.completed .step-label {
+  color: hsl(var(--primary));
+}
+
+/* Section card within form */
+.form-section {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+@media (min-width: 640px) {
+  .form-section {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+}
+.form-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: hsl(var(--primary));
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.field-row {
+  display: grid;
+  gap: 16px;
+}
+.field-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.field-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.field-row.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+@media (max-width: 640px) {
+  .field-row.cols-2,
+  .field-row.cols-3,
+  .field-row.cols-4 { grid-template-columns: 1fr; }
+}
+
+/* Toggle / radio group */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 14px; color: hsl(var(--foreground)); font-weight: 500; }
+.toggle-sub { font-size: 12px; color: hsl(var(--muted-foreground)); }
+
+/* Status badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Coverage table */
+.coverage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.coverage-row:last-child { border-bottom: none; }
+
+/* Owner card */
+.owner-card {
+  background: hsl(var(--secondary));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+/* Loss card */
+.loss-card {
+  background: hsl(var(--secondary));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+/* BRI Header brand stripe */
+.bri-header {
+  background: hsl(var(--primary));
+  color: white;
+}
+
+/* Conditional reveal */
+.conditional-block {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: hsl(147 30% 96%);
+  border-left: 3px solid hsl(var(--primary));
+  border-radius: 0 8px 8px 0;
+}
+.dark .conditional-block {
+  background: hsl(147 15% 14%);
+}
+
+/* Currency input wrapper */
+.currency-wrapper {
+  position: relative;
+}
+.currency-wrapper input { padding-left: 24px; }
+.currency-prefix {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* Scrollable dashboard table */
+.quotes-table { width: 100%; border-collapse: collapse; }
+.quotes-table th {
+  background: hsl(var(--muted));
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+}
+.quotes-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid hsl(var(--border));
+  font-size: 14px;
+  vertical-align: middle;
+}
+.quotes-table tr:hover td { background: hsl(var(--accent)); cursor: pointer; }
+
+/* Summary sidebar */
+.summary-panel {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 13px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid hsl(var(--border));
+  gap: 8px;
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-key { color: hsl(var(--muted-foreground)); flex-shrink: 0; }
+.summary-val { color: hsl(var(--foreground)); font-weight: 500; text-align: right; word-break: break-word; }
